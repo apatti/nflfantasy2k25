@@ -8,10 +8,11 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
         }
         .chart-container {
             position: relative;
@@ -31,44 +32,35 @@
             transition: color 0.3s ease, border-bottom-color 0.3s ease;
         }
         .nav-link:hover, .nav-link.active {
-            color: #2563eb; /* blue-600 */
-            border-bottom-color: #2563eb;
+            color: #4f46e5; /* indigo-600 */
+            border-bottom-color: #4f46e5;
         }
         .tab-button.active {
-            background-color: #1d4ed8; /* blue-700 */
+            background-color: #4338ca; /* indigo-700 */
             color: white;
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
-    <!-- Chosen Palette: Warm Neutrals with Blue Accents -->
-    <!-- Application Structure Plan: A thematic, single-page dashboard designed for a logical draft preparation flow. It starts with the core strategy, moves to elite player targets (Championship Core), then offers a detailed positional breakdown with interactive tabs. It distinctly separates high-value sleepers (including returners) from overvalued busts, and concludes with a clear, visual nomination plan. This structure prioritizes user task-flow—from understanding the 'why' (strategy) to the 'who' (players) and the 'how' (nominations)—making the complex report easily digestible and actionable for draft day. -->
-    <!-- Visualization & Content Choices: Report Info -> Goal -> Viz/Presentation Method -> Interaction -> Justification -> Library/Method. 1. Overall Strategy -> Inform -> Donut Chart & Key Takeaway Cards -> None -> Visually breaks down the recommended budget allocation for the "Hybrid Stars & Scrubs" model -> Chart.js. 2. Elite Player Values -> Compare -> Horizontal Bar Chart -> Hover for details -> Clearly shows the premium cost (Recommended Max Bid vs. AAV) for top-tier players, justifying the 'Stars' part of the strategy -> Chart.js. 3. Positional Targets -> Organize/Compare -> Tabbed Interface with Sortable Tables -> Click tabs to switch positions -> Allows users to quickly navigate and compare recommended players within each position group without scrolling endlessly -> Vanilla JS. 4. Nomination Plan -> Organize -> Visual Step-by-Step Diagram -> None -> Translates the text-based phased strategy into an easy-to-follow process flow -> HTML/CSS with Tailwind Flexbox. 5. Sleepers/Busts -> Inform -> Icon-driven Info Cards -> None -> Uses strong visual cues (colors, icons) to clearly differentiate between players to target and those to avoid -> HTML/CSS. -->
+<body class="bg-slate-50 text-slate-800">
+    <!-- Chosen Palette: Indigo and Slate -->
+    <!-- Application Structure Plan: The SPA is structured as a top-to-bottom draft guide. It begins with "League Settings" to ground all subsequent advice in the rules. It then presents the core "Strategy," followed by specific "Player Targets." A new, crucial section, "Roster Blueprints," provides concrete team examples and contingency plans. It concludes with the "Nomination Plan" for in-draft execution. This thematic flow guides the user from understanding the 'why' to mastering the 'how' of their auction draft. -->
+    <!-- Visualization & Content Choices: 1. League Settings -> Goal: Inform -> Tabbed Interface with Tables -> Click tabs for Roster/Scoring -> Presents dense rule information in a clean, organized, and non-overwhelming way -> Vanilla JS. 2. Budget Strategy -> Goal: Inform -> Donut Chart -> Visually breaks down the "Stars & Scrubs" budget model -> Chart.js. 3. Elite Player Values -> Goal: Compare -> Horizontal Bar Chart -> Clearly shows the premium cost for top-tier players vs. AAV -> Chart.js. 4. Roster Blueprints -> Goal: Organize -> Card Layout -> Displays multiple team builds side-by-side for easy comparison -> HTML/CSS. 5. Contingency Plan -> Goal: Inform -> Accordion/Collapsible Section -> Hides detailed "what if" scenarios until needed, reducing initial cognitive load -> Vanilla JS. 6. Nomination Plan -> Goal: Organize -> Visual Step-by-Step Diagram -> Translates the phased strategy into an easy-to-follow process -> HTML/CSS with Flexbox. -->
     <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 
     <header id="header" class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
         <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex-shrink-0">
-                    <h1 class="text-xl font-bold text-gray-900">🏆 Auction Draft Kit</h1>
+                    <h1 class="text-xl font-bold text-slate-900">🏆 Auction Draft Kit</h1>
                 </div>
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-4">
-                        <a href="#strategy" class="nav-link text-gray-600 font-medium py-2 border-b-2 border-transparent">Strategy</a>
-                        <a href="#core-players" class="nav-link text-gray-600 font-medium py-2 border-b-2 border-transparent">Core Players</a>
-                        <a href="#positions" class="nav-link text-gray-600 font-medium py-2 border-b-2 border-transparent">Positions</a>
-                        <a href="#sleepers-busts" class="nav-link text-gray-600 font-medium py-2 border-b-2 border-transparent">Sleepers & Busts</a>
-                        <a href="#nomination" class="nav-link text-gray-600 font-medium py-2 border-b-2 border-transparent">Nominations</a>
+                        <a href="#settings" class="nav-link text-slate-600 font-medium py-2 border-b-2 border-transparent">Settings</a>
+                        <a href="#strategy" class="nav-link text-slate-600 font-medium py-2 border-b-2 border-transparent">Strategy</a>
+                        <a href="#targets" class="nav-link text-slate-600 font-medium py-2 border-b-2 border-transparent">Targets</a>
+                        <a href="#blueprints" class="nav-link text-slate-600 font-medium py-2 border-b-2 border-transparent">Blueprints</a>
+                        <a href="#nomination" class="nav-link text-slate-600 font-medium py-2 border-b-2 border-transparent">Nominations</a>
                     </div>
-                </div>
-                <div class="md:hidden">
-                    <select id="mobile-nav" class="bg-gray-200 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
-                        <option value="#strategy">Strategy</option>
-                        <option value="#core-players">Core Players</option>
-                        <option value="#positions">Positions</option>
-                        <option value="#sleepers-busts">Sleepers & Busts</option>
-                        <option value="#nomination">Nominations</option>
-                    </select>
                 </div>
             </div>
         </nav>
@@ -76,10 +68,25 @@
 
     <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
 
+        <section id="settings" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-4">League Configuration</h2>
+            <p class="text-center text-lg text-slate-600 max-w-3xl mx-auto mb-8">
+                Understanding your league's specific roster and scoring rules is the foundation of a winning draft strategy. These settings dictate player value more than any standard ranking sheet.
+            </p>
+            <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+                <div id="settings-tabs-container" class="mb-4 flex flex-wrap justify-center gap-2 border-b border-slate-200">
+                    <button class="settings-tab-button active px-4 py-2 text-sm font-semibold rounded-t-md transition-colors duration-200 border-b-2 border-indigo-600 text-indigo-600" onclick="showSettingsTab('roster')">Roster Requirements</button>
+                    <button class="settings-tab-button px-4 py-2 text-sm font-semibold rounded-t-md transition-colors duration-200 border-b-2 border-transparent text-slate-500 hover:text-indigo-600" onclick="showSettingsTab('scoring')">Scoring Details</button>
+                </div>
+                <div id="settings-tab-content" class="overflow-x-auto">
+                </div>
+            </div>
+        </section>
+
         <section id="strategy" class="mb-16 scroll-mt-20">
-            <h2 class="text-3xl font-bold text-center text-gray-900 mb-4">Strategic Foundation: The Hybrid Model</h2>
-            <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-8">
-                Your path to a championship is the **Hybrid Stars and Scrubs** model. This approach involves allocating a significant portion of your budget to secure 1-2 elite, high-volume players who are uniquely valuable in your league's custom scoring format. The rest of your budget is used to strategically acquire high-upside, low-cost players.
+            <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-4">Strategic Foundation: The Hybrid Model</h2>
+            <p class="text-center text-lg text-slate-600 max-w-3xl mx-auto mb-8">
+                Your path to a championship is the **Hybrid Stars and Scrubs** model. Secure 1-2 elite players, then strategically acquire high-upside, low-cost talent to exploit your league's custom scoring.
             </p>
             <div class="grid md:grid-cols-2 gap-8 items-center">
                 <div class="bg-white p-6 rounded-xl shadow-lg">
@@ -89,91 +96,118 @@
                     </div>
                 </div>
                 <div class="space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-lg">
-                        <h4 class="font-bold text-lg mb-2 text-blue-700">🎯 Power of Yardage Bonuses</h4>
-                        <p class="text-gray-600">Your league's 100+ and 200+ yard bonuses disproportionately reward elite, high-volume players. This makes top-tier WRs and RBs who consistently hit these marks worth a premium investment.</p>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-indigo-500">
+                        <h4 class="font-bold text-lg mb-2 text-indigo-700">🎯 Power of Yardage Bonuses</h4>
+                        <p class="text-slate-600">Your league's 100+ and 200+ yard bonuses disproportionately reward elite, high-volume players, making them worth a premium investment.</p>
                     </div>
-                    <div class="bg-white p-6 rounded-xl shadow-lg">
-                        <h4 class="font-bold text-lg mb-2 text-blue-700">⚡ The "Returner" Cheat Code</h4>
-                        <p class="text-gray-600">6 points for an individual return TD is a massive, often overlooked advantage. Targeting players with an offensive role who also return kicks/punts provides a huge weekly ceiling at a likely low cost.</p>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-indigo-500">
+                        <h4 class="font-bold text-lg mb-2 text-indigo-700">⚡ The "Returner" Cheat Code</h4>
+                        <p class="text-slate-600">6 points for an individual return TD is a massive, often overlooked advantage. Targeting players with an offensive role who also return provides a huge weekly ceiling.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="core-players" class="mb-16 scroll-mt-20">
-            <h2 class="text-3xl font-bold text-center text-gray-900 mb-4">The Championship Core: Must-Get Players</h2>
-            <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-8">
-                These are transcendent talents with the upside to win matchups single-handedly. Their value is magnified by your league's scoring. Aim to secure at least one player from this tier.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-12">
-            </div>
-            <div class="bg-white p-6 rounded-xl shadow-lg">
-                <h3 class="text-xl font-semibold text-center mb-4">Elite Player Cost Analysis (Max Bid vs. AAV)</h3>
-                <div class="chart-container">
-                    <canvas id="playerValueChart"></canvas>
-                </div>
-            </div>
-        </section>
-
-        <section id="positions" class="mb-16 scroll-mt-20">
-            <h2 class="text-3xl font-bold text-center text-gray-900 mb-4">Positional Deep Dive & Targets</h2>
-            <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-8">
-                Explore top targets at each key position. The "Wait on QB" strategy is recommended. Spend no more than $1 each on Kickers and Defense.
-            </p>
-            <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
-                <div id="tabs-container" class="mb-4 flex flex-wrap justify-center gap-2">
-                </div>
-                <div id="tab-content" class="overflow-x-auto">
-                </div>
-            </div>
-        </section>
-
-        <section id="sleepers-busts" class="mb-16 scroll-mt-20">
-            <h2 class="text-3xl font-bold text-center text-gray-900 mb-4">Market Inefficiencies: Sleepers & Busts</h2>
-            <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-8">
-                Capitalize on undervalued assets and avoid overpriced players. This is where you win your league.
+        <section id="targets" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-4">Player Targets & Values</h2>
+            <p class="text-center text-lg text-slate-600 max-w-3xl mx-auto mb-8">
+                Focus your budget on elite talents and high-upside value picks. Avoid overpriced players who carry unnecessary risk.
             </p>
             <div class="grid md:grid-cols-2 gap-8">
-                <div>
-                    <h3 class="text-2xl font-bold text-center text-green-700 mb-6">📈 High-Upside Value Picks</h3>
-                    <div id="sleepers-container" class="space-y-4">
-                        <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-green-500">
-                             <h4 class="font-bold text-lg mb-2">Return Specialists: The Secret Weapons</h4>
-                            <p class="text-gray-600 mb-4">These players are your league's ultimate cheat code. Their return ability offers a massive 6-point bonus on any given play, and they can be acquired for a minimal cost.</p>
+                 <div>
+                    <h3 class="text-2xl font-bold text-center text-green-700 mb-6">📈 Must-Get Players & Sleepers</h3>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h4 class="font-semibold text-lg mb-4 text-center">Elite Core Targets (Max Bid vs. AAV)</h4>
+                        <div class="chart-container h-80">
+                            <canvas id="playerValueChart"></canvas>
                         </div>
                     </div>
                 </div>
                 <div>
                     <h3 class="text-2xl font-bold text-center text-red-700 mb-6">🚫 Players to Avoid at Cost</h3>
-                    <div id="busts-container" class="space-y-4">
+                    <div id="busts-container" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blueprints" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-4">Roster Blueprints & Contingency Plans</h2>
+            <p class="text-center text-lg text-slate-600 max-w-3xl mx-auto mb-8">
+                Use these sample builds as a guide. The key to a successful auction is adapting when your primary targets are off the board.
+            </p>
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="font-bold text-xl mb-4 text-center text-indigo-700">Option A: Elite WR Build</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between"><span>QB: Joe Burrow</span> <span class="font-semibold">$20</span></li>
+                        <li class="flex justify-between font-bold text-indigo-600"><span>WR: Ja'Marr Chase</span> <span class="font-semibold">$65</span></li>
+                        <li class="flex justify-between"><span>WR: Puka Nacua</span> <span class="font-semibold">$39</span></li>
+                        <li class="flex justify-between"><span>RB: James Cook</span> <span class="font-semibold">$28</span></li>
+                        <li class="flex justify-between"><span>RB: Breece Hall</span> <span class="font-semibold">$28</span></li>
+                        <li class="flex justify-between"><span>TE: T.J. Hockenson</span> <span class="font-semibold">$12</span></li>
+                        <li class="flex justify-between"><span>FLEX: Antonio Gibson (Returner)</span> <span class="font-semibold">$2</span></li>
+                        <li class="flex justify-between text-slate-500"><span>BENCH: Sleepers & Value</span> <span class="font-semibold">$4</span></li>
+                        <li class="flex justify-between text-slate-500"><span>K/DST: Streaming</span> <span class="font-semibold">$2</span></li>
+                    </ul>
+                    <p class="text-right font-bold text-lg mt-4">Total: ~$200</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="font-bold text-xl mb-4 text-center text-indigo-700">Option B: Elite RB Build</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between"><span>QB: J.J. McCarthy</span> <span class="font-semibold">$8</span></li>
+                        <li class="flex justify-between"><span>WR: Malik Nabers</span> <span class="font-semibold">$38</span></li>
+                        <li class="flex justify-between"><span>WR: Nico Collins</span> <span class="font-semibold">$38</span></li>
+                        <li class="flex justify-between font-bold text-indigo-600"><span>RB: Bijan Robinson</span> <span class="font-semibold">$60</span></li>
+                        <li class="flex justify-between"><span>RB: Breece Hall</span> <span class="font-semibold">$28</span></li>
+                        <li class="flex justify-between"><span>TE: Travis Kelce</span> <span class="font-semibold">$12</span></li>
+                        <li class="flex justify-between"><span>FLEX: KaVontae Turpin (Returner)</span> <span class="font-semibold">$2</span></li>
+                        <li class="flex justify-between text-slate-500"><span>BENCH: Sleepers & Value</span> <span class="font-semibold">$12</span></li>
+                        <li class="flex justify-between text-slate-500"><span>K/DST: Streaming</span> <span class="font-semibold">$2</span></li>
+                    </ul>
+                    <p class="text-right font-bold text-lg mt-4">Total: ~$200</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="font-bold text-xl mb-4 text-center">Contingency Plan: What to Do When a Target is Missed</h3>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold text-lg">1. Pivot Within Tiers, Don't Panic</h4>
+                        <p class="text-slate-600 text-sm">If you miss on your top target (e.g., Ja'Marr Chase at $65), immediately pivot to the next player in that elite tier (e.g., Justin Jefferson). If the entire tier becomes too expensive, calmly drop down to the next tier of players (e.g., Puka Nacua or Nico Collins) and adjust your budget upwards for that new target. The goal is to acquire a player from a target tier, not necessarily one specific player.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-lg">2. Re-allocate Your Budget</h4>
+                        <p class="text-slate-600 text-sm">If a bidding war forces you to pass on an entire position group (e.g., all top RBs go for more than you're willing to pay), that's an opportunity. You now have a significant budget advantage over your opponents. Re-allocate those funds to strengthen other positions. You can now afford to build an unbeatable WR corps and still acquire solid, mid-tier running backs while your opponents are filling their rosters with $1 players.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-lg">3. Avoid Chasing the Last Player in a Tier</h4>
+                        <p class="text-slate-600 text-sm">The worst value in an auction is often the last "good" player available at a position. Scarcity drives prices up. If you miss out on the top 8 RBs, don't get into a bidding war for the 9th best. It's better to let someone else overpay and pivot to a different strategy, like acquiring multiple high-upside, cheaper RBs instead of one overpriced one.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <section id="nomination" class="scroll-mt-20">
-            <h2 class="text-3xl font-bold text-center text-gray-900 mb-4">In-Draft Execution: Nomination Strategy</h2>
-            <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-8">
+            <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-4">In-Draft Execution: Nomination Strategy</h2>
+            <p class="text-center text-lg text-slate-600 max-w-3xl mx-auto mb-8">
                 Use your nominations as a strategic weapon to control the draft flow and manipulate opponent budgets.
             </p>
             <div class="relative">
-                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-300 -translate-y-1/2"></div>
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-slate-300 -translate-y-1/2"></div>
                 <div class="grid md:grid-cols-3 gap-8 relative">
                     <div class="bg-white p-6 rounded-xl shadow-lg text-center">
-                        <div class="mb-4"><span class="bg-blue-600 text-white rounded-full h-12 w-12 flex items-center justify-center text-xl font-bold mx-auto">1</span></div>
+                        <div class="mb-4"><span class="bg-indigo-600 text-white rounded-full h-12 w-12 flex items-center justify-center text-xl font-bold mx-auto">1</span></div>
                         <h3 class="font-bold text-lg mb-2">Early Rounds (1-3)</h3>
-                        <p class="text-gray-600">Nominate top-tier QBs and TEs you DON'T want (e.g., Josh Allen, Brock Bowers). This forces others to spend heavily, depleting their budgets for your key RB/WR targets later.</p>
+                        <p class="text-slate-600">Nominate top-tier QBs and TEs you DON'T want. This forces others to spend heavily, depleting their budgets for your key RB/WR targets later.</p>
                     </div>
                     <div class="bg-white p-6 rounded-xl shadow-lg text-center">
-                        <div class="mb-4"><span class="bg-blue-600 text-white rounded-full h-12 w-12 flex items-center justify-center text-xl font-bold mx-auto">2</span></div>
+                        <div class="mb-4"><span class="bg-indigo-600 text-white rounded-full h-12 w-12 flex items-center justify-center text-xl font-bold mx-auto">2</span></div>
                         <h3 class="font-bold text-lg mb-2">Mid-Draft (4-8)</h3>
-                        <p class="text-gray-600">Secure your roster's core. Nominate big-name players with questionable value (e.g., Jonathan Taylor) to drain remaining opponent funds. Be patient and find value.</p>
+                        <p class="text-slate-600">Secure your roster's core. Nominate big-name players with questionable value to drain remaining opponent funds. Be patient and find value.</p>
                     </div>
                     <div class="bg-white p-6 rounded-xl shadow-lg text-center">
-                        <div class="mb-4"><span class="bg-blue-600 text-white rounded-full h-12 w-12 flex items-center justify-center text-xl font-bold mx-auto">3</span></div>
+                        <div class="mb-4"><span class="bg-indigo-600 text-white rounded-full h-12 w-12 flex items-center justify-center text-xl font-bold mx-auto">3</span></div>
                         <h3 class="font-bold text-lg mb-2">End Game (9+)</h3>
-                        <p class="text-gray-600">Bargain hunt for high-upside bench players. This is the prime time to acquire your return specialists (Turpin, Mims Jr.) for $1-2. Avoid bidding wars.</p>
+                        <p class="text-slate-600">Bargain hunt for high-upside bench players. This is the prime time to acquire your return specialists for $1-2. Avoid bidding wars.</p>
                     </div>
                 </div>
             </div>
@@ -181,59 +215,45 @@
 
     </main>
 
-    <footer class="bg-gray-800 text-white mt-16">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center">
-            <p>Draft smart, dominate your league. Good luck!</p>
-        </div>
-    </footer>
-
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             
+            const leagueSettings = {
+                roster: [
+                    { position: 'Quarterback (QB)', quantity: 1 },
+                    { position: 'Wide Receiver (WR)', quantity: 2 },
+                    { position: 'Running Back (RB)', quantity: 2 },
+                    { position: 'Tight End (TE)', quantity: 1 },
+                    { position: 'W/R/T (Flex)', quantity: 1 },
+                    { position: 'Kicker (K)', quantity: 1 },
+                    { position: 'Defense (DEF)', quantity: 1 },
+                    { position: 'Bench (BN)', quantity: 4 },
+                ],
+                scoring: [
+                    { stat: 'Rushing/Receiving TD', points: '6' },
+                    { stat: 'Passing TD', points: '4' },
+                    { stat: 'Reception (PPR)', points: '1' },
+                    { stat: 'Return TD (Individual)', points: '6' },
+                    { stat: 'Rushing/Receiving Yards', points: '0.1 per yard' },
+                    { stat: 'Passing Yards', points: '1 per 25 yards' },
+                    { stat: '100+ Yard Bonus', points: '+1' },
+                    { stat: '200+ Yard Bonus', points: '+2' },
+                    { stat: 'Fumble Lost / INT Thrown', points: '-1' },
+                ]
+            };
+
             const playerDB = {
                 core: [
-                    { name: "Ja'Marr Chase", pos: 'WR', team: 'CIN', maxBid: 65, aav: 60, rationale: "Elite volume and big-play ability make him a prime candidate for yardage bonuses." },
-                    { name: "Justin Jefferson", pos: 'WR', team: 'MIN', maxBid: 65, aav: 58, rationale: "Dominant talent whose ceiling is amplified by the 100+/200+ yard bonus structure." },
-                    { name: "Bijan Robinson", pos: 'RB', team: 'ATL', maxBid: 60, aav: 52, rationale: "A high-volume rusher with elite pass-catching skills, perfect for a PPR format." },
-                    { name: "Jahmyr Gibbs", pos: 'RB', team: 'DET', maxBid: 55, aav: 49, rationale: "Explosive, dual-threat talent with a high floor due to his significant receiving role." },
-                    { name: "Saquon Barkley", pos: 'RB', team: 'PHI', maxBid: 50, aav: 45, rationale: "Proven workhorse with a major receiving role in what should be a potent offense." }
-                ],
-                positions: {
-                    QB: [
-                        { name: "Joe Burrow", team: 'CIN', value: 20, note: "High ceiling with elite weapons; great value compared to top tier." },
-                        { name: "J.J. McCarthy", team: 'MIN', value: 8, note: "High-upside sleeper throwing to Jefferson and Addison for a minimal cost." },
-                        { name: "Trevor Lawrence", team: 'JAC', value: 10, note: "Potential breakout with upgraded weapons and coaching." }
-                    ],
-                    RB: [
-                        { name: "Breece Hall", team: 'NYJ', value: 28, note: "Dual-threat ability in a run-friendly system. Primed for PPR production." },
-                        { name: "De'Von Achane", team: 'MIA', value: 36, note: "Explosive speed makes him a constant threat to hit yardage bonuses." },
-                        { name: "Antonio Gibson", team: 'NE', value: 2, note: "Valuable as a change-of-pace back with kick return upside." },
-                        { name: "Dameon Pierce", team: 'HOU', value: 2, note: "High-upside returner who could see an expanded offensive role." }
-                    ],
-                    WR: [
-                        { name: "Puka Nacua", team: 'LAR', value: 39, note: "Commanded an elite target share as a rookie; high PPR floor." },
-                        { name: "Malik Nabers", team: 'NYG', value: 38, note: "Rookie with the talent and projected volume to be a WR1." },
-                        { name: "Brian Thomas Jr.", team: 'JAC', value: 37, note: "Big-play rookie receiver poised for a significant role." },
-                        { name: "KaVontae Turpin", team: 'DAL', value: 3, note: "Elite returner with a growing role as the WR3. Massive upside." },
-                        { name: "Marvin Mims Jr.", team: 'DEN', value: 3, note: "All-Pro returner expected to be the WR2. Huge potential." }
-                    ],
-                    TE: [
-                        { name: "Travis Kelce", team: 'KC', value: 12, note: "Elite production at a discounted price due to age concerns. Great value." },
-                        { name: "T.J. Hockenson", team: 'MIN', value: 12, note: "Top-tier talent available at a discount due to injury recovery." },
-                        { name: "Brock Bowers", team: 'LV', value: 33, note: "Elite rookie talent, but expensive. Target only if he falls below value." }
-                    ]
-                },
-                sleepers: [
-                    { name: "KaVontae Turpin", pos: 'WR', team: 'DAL', value: 3, rationale: "Dual-threat returner who also projects as the team's WR3. Can provide a massive 6-point bonus at any moment." },
-                    { name: "Marvin Mims Jr.", pos: 'WR', team: 'DEN', value: 3, rationale: "All-Pro returner with a projected role increase on offense. High ceiling for a minimal cost." },
-                    { name: "Antonio Gibson", pos: 'RB', team: 'NE', value: 2, rationale: "A change-of-pace back who provides valuable kick return upside, a rare combo." },
-                    { name: "Dameon Pierce", pos: 'RB', team: 'HOU', value: 2, rationale: "Explosive returner who could carve out a larger offensive role than expected." }
+                    { name: "Ja'Marr Chase", maxBid: 65, aav: 60 },
+                    { name: "Justin Jefferson", maxBid: 65, aav: 58 },
+                    { name: "Bijan Robinson", maxBid: 60, aav: 52 },
+                    { name: "Jahmyr Gibbs", maxBid: 55, aav: 49 },
+                    { name: "Saquon Barkley", maxBid: 50, aav: 45 }
                 ],
                 busts: [
-                    { name: "Amon-Ra St. Brown", pos: 'WR', team: 'DET', value: '~$53', rationale: "Value is at its absolute peak. Potential for target reduction with other emerging weapons makes him a risky investment at this price." },
-                    { name: "Jonathan Taylor", pos: 'RB', team: 'IND', value: '~$37', rationale: "High risk of losing valuable goal-line and check-down work to a mobile QB like Anthony Richardson, capping his upside." },
+                    { name: "Amon-Ra St. Brown", pos: 'WR', team: 'DET', value: '~$53', rationale: "Value is at its absolute peak. Potential for target reduction makes him a risky investment at this price." },
+                    { name: "Jonathan Taylor", pos: 'RB', team: 'IND', value: '~$37', rationale: "High risk of losing valuable goal-line and check-down work to a mobile QB, capping his upside." },
                     { name: "Trey McBride", pos: 'TE', team: 'ARI', value: '~$31', rationale: "Priced as an elite TE, but cheaper veterans like Kelce or Hockenson offer similar production at a fraction of the cost." },
-                    { name: "Garrett Wilson", pos: 'WR', team: 'NYJ', value: '~$31', rationale: "A slow, run-heavy offense could limit his target volume, making it difficult for him to justify his high price tag." }
                 ]
             };
 
@@ -244,20 +264,14 @@
                     labels: ['Elite Players (Stars)', 'Core Roster (Mid-Tier)', 'Bench & Value (Scrubs)'],
                     datasets: [{
                         data: [55, 35, 10],
-                        backgroundColor: ['#1d4ed8', '#3b82f6', '#93c5fd'],
+                        backgroundColor: ['#4f46e5', '#6366f1', '#a5b4fc'],
                         borderColor: '#ffffff',
                         borderWidth: 4,
                     }]
                 },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { position: 'bottom', labels: { color: '#4b5563', font: { size: 14 } } },
-                        tooltip: {
-                            callbacks: { label: (context) => `${context.label}: ${context.raw}%` }
-                        }
-                    },
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { color: '#475569', font: { size: 14 } } }, tooltip: { callbacks: { label: (context) => `${context.label}: ${context.raw}%` } } },
                     cutout: '60%'
                 }
             });
@@ -268,111 +282,17 @@
                 data: {
                     labels: playerDB.core.map(p => p.name),
                     datasets: [
-                        {
-                            label: 'Recommended Max Bid',
-                            data: playerDB.core.map(p => p.maxBid),
-                            backgroundColor: '#1d4ed8',
-                            borderRadius: 4,
-                        },
-                        {
-                            label: 'Average Auction Value (AAV)',
-                            data: playerDB.core.map(p => p.aav),
-                            backgroundColor: '#93c5fd',
-                            borderRadius: 4,
-                        }
+                        { label: 'Recommended Max Bid', data: playerDB.core.map(p => p.maxBid), backgroundColor: '#4f46e5', borderRadius: 4 },
+                        { label: 'Average Auction Value (AAV)', data: playerDB.core.map(p => p.aav), backgroundColor: '#a5b4fc', borderRadius: 4 }
                     ]
                 },
                 options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        x: { beginAtZero: true, grid: { display: false }, ticks: { callback: (value) => `$${value}` } },
-                        y: { grid: { display: false } }
-                    },
-                    plugins: {
-                        legend: { position: 'top' },
-                        tooltip: { callbacks: { label: (context) => `${context.dataset.label}: $${context.raw}` } }
-                    }
+                    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                    scales: { x: { beginAtZero: true, grid: { display: false }, ticks: { callback: (value) => `$${value}` } }, y: { grid: { display: false } } },
+                    plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: (context) => `${context.dataset.label}: $${context.raw}` } } }
                 }
             });
-
-            const corePlayersContainer = document.querySelector('#core-players .grid');
-            playerDB.core.forEach(player => {
-                const card = `
-                    <div class="bg-white p-4 rounded-xl shadow-lg text-center transform hover:-translate-y-1 transition-transform duration-300">
-                        <h4 class="font-bold text-lg">${player.name}</h4>
-                        <p class="text-sm text-gray-500">${player.pos} - ${player.team}</p>
-                        <p class="text-2xl font-bold text-blue-600 my-2">$${player.maxBid}</p>
-                        <p class="text-xs text-gray-600">${player.rationale}</p>
-                    </div>
-                `;
-                corePlayersContainer.innerHTML += card;
-            });
             
-            const tabsContainer = document.getElementById('tabs-container');
-            const tabContent = document.getElementById('tab-content');
-            const positions = Object.keys(playerDB.positions);
-
-            positions.forEach((pos, index) => {
-                const button = document.createElement('button');
-                button.textContent = pos;
-                button.className = 'tab-button px-4 py-2 text-sm font-medium rounded-md transition-colors duration-200 bg-gray-200 text-gray-700 hover:bg-gray-300';
-                if (index === 0) button.classList.add('active');
-                button.onclick = () => showTab(pos);
-                tabsContainer.appendChild(button);
-            });
-
-            function showTab(pos) {
-                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
-                const activeButton = Array.from(document.querySelectorAll('.tab-button')).find(btn => btn.textContent === pos);
-                activeButton.classList.add('active');
-
-                const players = playerDB.positions[pos];
-                let tableHTML = `
-                    <table class="w-full text-sm text-left text-gray-500">
-                        <thead class="text-xs text-gray-700 uppercase bg-gray-100">
-                            <tr>
-                                <th scope="col" class="px-6 py-3">Player</th>
-                                <th scope="col" class="px-6 py-3">Team</th>
-                                <th scope="col" class="px-6 py-3">Target Value</th>
-                                <th scope="col" class="px-6 py-3">Note</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                `;
-                players.forEach(p => {
-                    tableHTML += `
-                        <tr class="bg-white border-b hover:bg-gray-50">
-                            <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">${p.name}</th>
-                            <td class="px-6 py-4">${p.team}</td>
-                            <td class="px-6 py-4 font-bold text-blue-600">$${p.value}</td>
-                            <td class="px-6 py-4">${p.note}</td>
-                        </tr>
-                    `;
-                });
-                tableHTML += `</tbody></table>`;
-                tabContent.innerHTML = tableHTML;
-            }
-            showTab(positions[0]);
-
-            const sleepersContainer = document.getElementById('sleepers-container');
-            playerDB.sleepers.forEach(player => {
-                const card = `
-                    <div class="bg-white p-4 rounded-xl shadow-lg border-l-4 border-green-500">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <h4 class="font-bold text-lg">${player.name}</h4>
-                                <p class="text-sm text-gray-500">${player.pos} - ${player.team}</p>
-                            </div>
-                            <span class="text-xl font-bold text-green-600">$${player.value}</span>
-                        </div>
-                        <p class="text-sm text-gray-600 mt-2">${player.rationale}</p>
-                    </div>
-                `;
-                sleepersContainer.innerHTML += card;
-            });
-
             const bustsContainer = document.getElementById('busts-container');
             playerDB.busts.forEach(player => {
                 const card = `
@@ -380,32 +300,62 @@
                         <div class="flex justify-between items-start">
                              <div>
                                 <h4 class="font-bold text-lg">${player.name}</h4>
-                                <p class="text-sm text-gray-500">${player.pos} - ${player.team}</p>
+                                <p class="text-sm text-slate-500">${player.pos} - ${player.team}</p>
                             </div>
                             <span class="text-xl font-bold text-red-600">${player.value}</span>
                         </div>
-                        <p class="text-sm text-gray-600 mt-2">${player.rationale}</p>
+                        <p class="text-sm text-slate-600 mt-2">${player.rationale}</p>
                     </div>
                 `;
                 bustsContainer.innerHTML += card;
             });
             
-            const mobileNav = document.getElementById('mobile-nav');
-            mobileNav.addEventListener('change', (e) => {
-                window.location.hash = e.target.value;
-            });
+            window.showSettingsTab = function(tabName, event) {
+                const tabContent = document.getElementById('settings-tab-content');
+                document.querySelectorAll('.settings-tab-button').forEach(btn => {
+                    btn.classList.remove('active', 'border-indigo-600', 'text-indigo-600');
+                    btn.classList.add('border-transparent', 'text-slate-500', 'hover:text-indigo-600');
+                });
+
+                let activeButton;
+                if (event && event.target) {
+                    activeButton = event.target;
+                } else {
+                    activeButton = document.querySelector(`button.settings-tab-button[onclick*="showSettingsTab('${tabName}')"]`);
+                }
+
+                if (activeButton) {
+                    activeButton.classList.add('active', 'border-indigo-600', 'text-indigo-600');
+                    activeButton.classList.remove('border-transparent', 'text-slate-500');
+                }
+
+                let tableHTML = `<table class="w-full text-sm text-left text-slate-500">`;
+                if (tabName === 'roster') {
+                    tableHTML += `<thead class="text-xs text-slate-700 uppercase bg-slate-100"><tr><th scope="col" class="px-6 py-3">Position</th><th scope="col" class="px-6 py-3">Quantity</th></tr></thead><tbody>`;
+                    leagueSettings.roster.forEach(r => {
+                        tableHTML += `<tr class="bg-white border-b hover:bg-slate-50"><td class="px-6 py-4 font-medium text-slate-900">${r.position}</td><td class="px-6 py-4">${r.quantity}</td></tr>`;
+                    });
+                } else {
+                    tableHTML += `<thead class="text-xs text-slate-700 uppercase bg-slate-100"><tr><th scope="col" class="px-6 py-3">Statistic</th><th scope="col" class="px-6 py-3">Points</th></tr></thead><tbody>`;
+                    leagueSettings.scoring.forEach(s => {
+                        tableHTML += `<tr class="bg-white border-b hover:bg-slate-50"><td class="px-6 py-4 font-medium text-slate-900">${s.stat}</td><td class="px-6 py-4">${s.points}</td></tr>`;
+                    });
+                }
+                tableHTML += `</tbody></table>`;
+                tabContent.innerHTML = tableHTML;
+            }
+            showSettingsTab('roster');
 
             const navLinks = document.querySelectorAll('.nav-link');
             const sections = document.querySelectorAll('section');
             window.addEventListener('scroll', () => {
-                let current = '';
+                let current = 'settings';
                 sections.forEach(section => {
                     const sectionTop = section.offsetTop;
                     if(pageYOffset >= sectionTop - 80) {
                         current = section.getAttribute('id');
                     }
                 });
-
                 navLinks.forEach(link => {
                     link.classList.remove('active');
                     if(link.getAttribute('href').includes(current)) {
